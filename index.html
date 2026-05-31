@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radical Moto | Máquinas de Fogo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --red-blood: #cc0000;
+            --red-flame: #ff2200;
+            --red-hot: #ff4400;
+            --green-neon: #00ff41;
+            --green-dark: #008f11;
+            --green-soft: #00cc33;
+            --carbon: #0a0a0a;
+            --carbon-light: #151515;
+            --carbon-mid: #1a1a1a;
+            --carbon-highlight: #222222;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: var(--green-neon); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red-flame); }
+
+        html { scroll-behavior: smooth; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 0%, #1a0a0a 0%, #000 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(204, 0, 0, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: heroOrb1 8s ease-in-out infinite alternate;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 255, 65, 0.07) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: heroOrb2 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroOrb1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-50px, 60px) scale(1.15); }
+        }
+
+        @keyframes heroOrb2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -30px) scale(1.1); }
+        }
+
+        /* Glowing lines */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+            background-size: 80px 80px;
+            transform: perspective(500px) rotateX(60deg);
+            transform-origin: center top;
+            pointer-events: none;
+        }
+
+        .hero-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 40%, #000 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 960px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            color: var(--green-neon);
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: 'Impact', 'Arial Black', 'Segoe UI Black', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--red-flame) 0%, var(--red-hot) 30%, var(--green-neon) 70%, var(--green-soft) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .tagline {
+            font-family: 'Courier New', monospace;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--green-neon);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 1s ease-out 0.2s both;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            animation: fadeUp 1s ease-out 0.4s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--red-blood);
+            color: #fff;
+            padding: 16px 48px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 60px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+            box-shadow: 0 0 20px rgba(204, 0, 0, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--red-flame), var(--red-hot));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .cta-button:hover {
+            background: var(--green-neon);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+        }
+
+        .cta-button:hover::before { opacity: 0; }
+
+        .cta-secondary {
+            background: transparent;
+            border: 1.5px solid rgba(0, 255, 65, 0.4);
+            color: var(--green-neon);
+            box-shadow: none;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(0, 255, 65, 0.1);
+            border-color: var(--green-neon);
+            color: var(--green-neon);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.25);
+        }
+
+        /* Stats bar */
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            margin-top: 3rem;
+            animation: fadeUp 1s ease-out 0.8s both;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 2.4rem;
+            color: var(--green-neon);
+            text-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        /* ===== SHARED ===== */
+        .section-title {
+            text-align: center;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--red-flame), var(--green-neon));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            padding: 6rem 0;
+            background: var(--carbon);
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--green-neon), transparent);
+            opacity: 0.2;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--carbon-light) 0%, var(--carbon-mid) 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red-blood), var(--green-neon));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .feature-card:hover::before { opacity: 1; }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 255, 65, 0.08);
+            border-color: rgba(0, 255, 65, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.25));
+        }
+
+        .feature-card h3 {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, var(--red-flame), var(--white));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== MODELS ===== */
+        .models {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, #000 0%, var(--carbon) 50%, #000 100%);
+            position: relative;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .model-card {
+            background: linear-gradient(160deg, var(--carbon-mid) 0%, var(--carbon) 60%, rgba(0, 255, 65, 0.02) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 255, 65, 0.1);
+            position: relative;
+        }
+
+        .model-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 65, 0.04) 0%, transparent 60%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .model-card:hover::after { opacity: 1; }
+
+        .model-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow:
+                0 0 0 1px rgba(0, 255, 65, 0.15),
+                0 20px 50px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(204, 0, 0, 0.06);
+            border-color: rgba(0, 255, 65, 0.25);
+        }
+
+        .model-img {
+            height: 220px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            border-bottom: 1px solid rgba(204, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-img::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, #000 100%);
+            pointer-events: none;
+        }
+
+        .model-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(0, 255, 65, 0.12);
+            border: 1px solid rgba(0, 255, 65, 0.25);
+            color: var(--green-neon);
+            font-family: 'Courier New', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 50px;
+            z-index: 2;
+        }
+
+        .model-info {
+            padding: 1.8rem;
+        }
+
+        .model-info h3 {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--red-flame), var(--red-hot));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .model-subtitle {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .model-specs {
+            font-family: 'Courier New', monospace;
+            color: var(--green-neon);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            padding: 0.8rem 1rem;
+            background: rgba(0, 255, 65, 0.05);
+            border: 1px solid rgba(0, 255, 65, 0.1);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #fff;
+            margin: 0.5rem 0 1.5rem;
+            line-height: 1.2;
+        }
+
+        .price span {
+            color: var(--green-neon);
+            font-size: 1rem;
+            font-weight: 400;
+            font-family: 'Courier New', monospace;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            width: 100%;
+            background: var(--red-blood);
+            color: #fff;
+            padding: 14px 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .buy-btn:hover {
+            background: var(--green-neon);
+            color: #000;
+            transform: scale(1.03);
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.5);
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee-bar {
+            padding: 1.5rem 0;
+            background: var(--carbon-mid);
+            border-top: 1px solid rgba(0, 255, 65, 0.1);
+            border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-item {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(0, 255, 65, 0.5);
+            white-space: nowrap;
+            padding: 0 2rem;
+        }
+
+        .marquee-item span {
+            color: var(--red-blood);
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #1a0800 0%, #3d0000 50%, #1a0800 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(204, 0, 0, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .newsletter h2 {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .newsletter p {
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 260px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--green-neon);
+            box-shadow: 0 0 0 3px rgba(0, 255, 65, 0.15);
+        }
+
+        .newsletter-form button {
+            background: linear-gradient(135deg, var(--green-neon), var(--green-dark));
+            color: #000;
+            border: none;
+            padding: 14px 32px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.35s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.45);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(0, 255, 65, 0.12);
+            font-family: 'Courier New', monospace;
+        }
+
+        .footer-tag {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-tag span {
+            color: var(--green-neon);
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
+        }
+
+        /* ===== REVEAL ANIMATION ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 { letter-spacing: 3px; }
+            .hero-stats { gap: 2rem; }
+            .stat-number { font-size: 1.8rem; }
+            .models-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero { min-height: 90vh; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats { gap: 1.5rem; }
+            .hero-actions { flex-direction: column; align-items: center; }
+            .cta-button { width: 100%; max-width: 320px; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+            <div class="hero-badge">⚡ 2026 — Nova Temporada</div>
+            <h1>RADICAL MOTORCYCLES</h1>
+            <div class="tagline">🔥 fuel your demons 🔥</div>
+            <p class="hero-sub">Motocicletas que desafiam a morte. Potência bruta, estilo selvagem. Verde e vermelho neon — a cor da adrenalina.</p>
+            <div class="hero-actions">
+                <a href="#models" class="cta-button">Ver Máquinas</a>
+                <a href="#features" class="cta-button cta-secondary">Por Que Radical</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">98s</div>
+                    <div class="stat-label">0–100 km/h</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">320</div>
+                    <div class="stat-label">km/h Máxima</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">250cv</div>
+                    <div class="stat-label">Potência Máx.</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5A</div>
+                    <div class="stat-label">Garantia</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-bar">
+        <div class="marquee-track">
+            <span class="marquee-item">HELLFIRE V4 <span>★</span> NIGHTMARE 750 <span>★</span> INFERNO RR <span>★</span></span>
+            <span class="marquee-item">1000cc — 210cv <span>★</span> 750cc — 150cv <span>★</span> 1200cc — 250cv <span>★</span></span>
+            <span class="marquee-item">POTÊNCIA PURA <span>★</span> ESTILO NEON <span>★</span> GARANTIA EXTREMA <span>★</span></span>
+            <span class="marquee-item">HELLFIRE V4 <span>★</span> NIGHTMARE 750 <span>★</span> INFERNO RR <span>★</span></span>
+            <span class="marquee-item">1000cc — 210cv <span>★</span> 750cc — 150cv <span>★</span> 1200cc — 250cv <span>★</span></span>
+            <span class="marquee-item">POTÊNCIA PURA <span>★</span> ESTILO NEON <span>★</span> GARANTIA EXTREMA <span>★</span></span>
+        </div>
+    </div>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title reveal">⚡ Por Que Radical?</h2>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">💀</div>
+                    <h3>POTÊNCIA PURA</h3>
+                    <p>Motores preparados para o limite. 0–100 em menos de 3 segundos. Torque brutal que rasga o asfalto.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎨</div>
+                    <h3>ESTILO NEON</h3>
+                    <p>Acabamento em verde neon e vermelho sangue. LED personalizados. Design agressivo e único.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🔧</div>
+                    <h3>GARANTIA EXTREMA</h3>
+                    <p>5 anos ou 100.000 km. Peças de reposição em 24h. Assistência 24/7 para os insanos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="models" id="models">
+        <div class="container">
+            <h2 class="section-title reveal">🔥 Nossas Máquinas</h2>
+            <div class="models-grid">
+                <div class="model-card reveal">
+                    <div class="model-img">
+                        <span class="model-badge">Esportiva</span>
+                        🏍️💀
+                    </div>
+                    <div class="model-info">
+                        <h3>HELLFIRE V4</h3>
+                        <p class="model-subtitle">Esportiva radical com eletrônica de última geração. Aceleração alucinante.</p>
+                        <div class="model-specs">
+                            <span>1000cc</span><span>210cv</span><span>198kg</span>
+                        </div>
+                        <div class="price">R$ 89.900 <span>ou 48x de R$ 1.873</span></div>
+                        <button class="buy-btn" onclick="alert('🔥 HELLFIRE V4 adicionada! 🔥')">Quero Agora</button>
+                    </div>
+                </div>
+                <div class="model-card reveal">
+                    <div class="model-img">
+                        <span class="model-badge">Naked</span>
+                        🛵⚡
+                    </div>
+                    <div class="model-info">
+                        <h3>NIGHTMARE 750</h3>
+                        <p class="model-subtitle">Naked agressiva. Pilotagem crua, sem frescura. Som que ecoa no asfalto.</p>
+                        <div class="model-specs">
+                            <span>750cc</span><span>150cv</span><span>175kg</span>
+                        </div>
+                        <div class="price">R$ 69.900 <span>ou 36x de R$ 1.942</span></div>
+                        <button class="buy-btn" onclick="alert('⚡ NIGHTMARE 750 adicionada! ⚡')">Quero Agora</button>
+                    </div>
+                </div>
+                <div class="model-card reveal">
+                    <div class="model-img">
+                        <span class="model-badge">Suprema</span>
+                        🏁🔥
+                    </div>
+                    <div class="model-info">
+                        <h3>INFERNO RR</h3>
+                        <p class="model-subtitle">A besta suprema. Para pilotos experientes. Top speed 320 km/h.</p>
+                        <div class="model-specs">
+                            <span>1200cc</span><span>250cv</span><span>215kg</span>
+                        </div>
+                        <div class="price">R$ 149.900 <span>ou 60x de R$ 2.498</span></div>
+                        <button class="buy-btn" onclick="alert('🏁 INFERNO RR adicionada! 🏁')">Quero Agora</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2 class="reveal">Cadastre-se e Ganhe 10% Off</h2>
+            <p class="reveal">Receba novidades, lançamentos e ofertas exclusivas diretamente no seu e-mail.</p>
+            <form class="newsletter-form reveal" onsubmit="alert('✉️ Cadastro realizado! Oferta enviada por e-mail.'); return false;">
+                <input type="email" placeholder="seu@email.com" required>
+                <button type="submit">Garantir Desconto</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-tag">© 2026 <span>Radical Motorcycles</span></div>
+        <p style="margin-bottom: 0.5rem;">Sangue, Suor e Motor &nbsp;|&nbsp; <span style="color:#00ff41;">#VivaRadical</span></p>
+        <p>Acelere com responsabilidade. Use capacete.</p>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // Parallax gentle on hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                hero.style.opacity = 1 - (scrolled / window.innerHeight) * 0.8;
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
